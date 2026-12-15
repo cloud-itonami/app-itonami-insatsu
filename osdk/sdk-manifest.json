@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-insatsu-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiInsatsu",
+  "ontologySha256": "6647a51cb5ee0667b129bfe53f90df686deed51bc50f8a46710905abbdb39ce8",
+  "ontologyMetadataSha256": "293b69064ad6a0335a56d9e64735d2be8743de636bcd546a6df016fdb5a5b6b2",
+  "sdkTreeSha256": "ba9813152f520e4bbf738c3bc016db86cece7cd34242e690057e01e74306a65d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "97ecd57d65aec1d3771c8ebcad67066c481f996e73d1cdeec367620acbd3684c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0bc225dfa4b150bfc6f3e9b7923ce2c762165b5cea0473c7fcf335bbc82d1da7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "eedaf5b3d05aad0c2ba2c8274f502ef9bb0092ef18c6f6bb1480224323a83a8e"
+    },
+    {
+      "path": "sdk/ontology/actions/activateVerificationContract.ts",
+      "sha256": "0f3bf566fbf53ddcff0b3d35857486e06c75dbacd409ecacdb565caaeb3fad3e"
+    },
+    {
+      "path": "sdk/ontology/actions/assignRegionalShop.ts",
+      "sha256": "b8346c9750cc7f672c0bf6d1a9001f5ee19a78d02da514fa5fd6c1274ecf1c26"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmDelivery.ts",
+      "sha256": "4da1895ec99a95b4dc6cf7861b2b406255ffc27fae08508eb513d0e47a5bd5e3"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchViaCarrier.ts",
+      "sha256": "413dd56243e7ff96dec01caddd0d23614e29f2f14fb5452080cefe2c121cd881"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNetworkNode.ts",
+      "sha256": "76bda3fb3a44b044986b16d6d2b2cfc141e6c55555f59e8fc7e1caff33a910d8"
+    },
+    {
+      "path": "sdk/ontology/actions/submitPrintJob.ts",
+      "sha256": "a75c112560720f2ac134f995b86f9cca2dbc5602266bc0640cac6aa5cbc3135a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "60f1f7bf61f1a7e77525335278b6eb3cb173cf9b0ce421f2acb54d5c30c8deda"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "496ac6f9da887aec723b930cf93237cd5d768716768d44fe63ac6c733b902bf2"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchRecord.ts",
+      "sha256": "b43d7462290085ba5a342dfabc7db708009bae3ba5945f7a3afd63e1aa53e2ab"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkNode.ts",
+      "sha256": "b4cb413362babadb2a67e81769ec90c2841b32e77daf794fd3c034abef806fbe"
+    },
+    {
+      "path": "sdk/ontology/objects/PostalCarrier.ts",
+      "sha256": "b445bd509c34a6c117db357dc4dd08959c32b8b5daaa69f9eb80938950bec402"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintJob.ts",
+      "sha256": "7daff689edde90b17d660b24ae3e77b1c3696a2cbcbecc25d7afb430f9e5aae4"
+    },
+    {
+      "path": "sdk/ontology/objects/RegionalPrintShop.ts",
+      "sha256": "0b2b49b34e84cdfdc0b4056d76b96345cc0467e7e1db0ad19363b367f4d56a06"
+    },
+    {
+      "path": "sdk/ontology/objects/VerificationContract.ts",
+      "sha256": "a7cf4febb9deed667890263f96a7eef96481efdce247be919da2b242b6892331"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
