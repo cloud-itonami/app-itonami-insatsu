@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-insatsu
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.insatsuprintorchestration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-insatsu")
+  (:iri-base "https://itonami.cloud/ns/insatsu-print-orchestration#")
+
+  (class :insatsu-print-orchestration/PrintJob
+    (:extends [:kotoba/Resource])
+    (:implements [:insatsu-print-orchestration/DomainGovernedArtifact])
+    (:primary-key :insatsu-print-orchestration/entityId)
+    (:required [:insatsu-print-orchestration/entityId :insatsu-print-orchestration/documentRef :insatsu-print-orchestration/destinationAddress :insatsu-print-orchestration/copies :insatsu-print-orchestration/paperSize :insatsu-print-orchestration/submittedAt :insatsu-print-orchestration/status])
+    (:invariant "A PrintJob must transition through statuses in order: pending → assigned → printing → dispatched → delivered; no status may be skipped.")
+    (:meaning "governs"))
+
+  (class :insatsu-print-orchestration/RegionalPrintShop
+    (:extends [:kotoba/Resource])
+    (:implements [:insatsu-print-orchestration/DomainGovernedArtifact])
+    (:primary-key :insatsu-print-orchestration/entityId)
+    (:required [:insatsu-print-orchestration/entityId :insatsu-print-orchestration/shopName :insatsu-print-orchestration/regionCode :insatsu-print-orchestration/capacityPerDay :insatsu-print-orchestration/isActive :insatsu-print-orchestration/registeredAt])
+    (:invariant "A RegionalPrintShop must never be assigned more active jobs than its capacityPerDay allows.")
+    (:meaning "invariant"))
+
+  (class :insatsu-print-orchestration/PostalCarrier
+    (:extends [:kotoba/Resource])
+    (:implements [:insatsu-print-orchestration/DomainGovernedArtifact])
+    (:primary-key :insatsu-print-orchestration/entityId)
+    (:required [:insatsu-print-orchestration/entityId :insatsu-print-orchestration/carrierName :insatsu-print-orchestration/serviceArea :insatsu-print-orchestration/avgDeliveryHours :insatsu-print-orchestration/isActive])
+    (:invariant "A PrintJob cannot be dispatched via a PostalCarrier unless that carrier's isActive is true.")
+    (:meaning "precondition"))
+
+  (class :insatsu-print-orchestration/DispatchRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:insatsu-print-orchestration/DomainGovernedArtifact])
+    (:primary-key :insatsu-print-orchestration/entityId)
+    (:required [:insatsu-print-orchestration/entityId :insatsu-print-orchestration/trackingNumber :insatsu-print-orchestration/dispatchedAt :insatsu-print-orchestration/estimatedDelivery :insatsu-print-orchestration/isDelivered])
+    (:invariant "At most one VerificationContract version may be active at any given time; activating a new version deactivates the prior one.")
+    (:meaning "invariant"))
+
+  (class :insatsu-print-orchestration/VerificationContract
+    (:extends [:kotoba/Resource])
+    (:implements [:insatsu-print-orchestration/DomainGovernedArtifact])
+    (:primary-key :insatsu-print-orchestration/entityId)
+    (:required [:insatsu-print-orchestration/entityId :insatsu-print-orchestration/contractVersion :insatsu-print-orchestration/requiredChecks :insatsu-print-orchestration/isActive])
+    (:invariant "A NetworkNode with lastHeartbeat older than 5 minutes must be marked isReachable = false.")
+    (:meaning "invariant"))
+
+  (class :insatsu-print-orchestration/NetworkNode
+    (:extends [:kotoba/Resource])
+    (:implements [:insatsu-print-orchestration/DomainGovernedArtifact])
+    (:primary-key :insatsu-print-orchestration/entityId)
+    (:required [:insatsu-print-orchestration/entityId :insatsu-print-orchestration/nodeType :insatsu-print-orchestration/didIdentifier :insatsu-print-orchestration/lastHeartbeat :insatsu-print-orchestration/isReachable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A node in the print orchestration network representing a routing or processing step in the job pipeline."))
+
+  (relation :insatsu-print-orchestration/assignedToShop
+    (:from :insatsu-print-orchestration/PrintJob)
+    (:to :insatsu-print-orchestration/RegionalPrintShop)
+    (:foreign-key :insatsu-print-orchestration/entityId))
+
+  (relation :insatsu-print-orchestration/dispatchedViaCarrier
+    (:from :insatsu-print-orchestration/PrintJob)
+    (:to :insatsu-print-orchestration/PostalCarrier)
+    (:foreign-key :insatsu-print-orchestration/entityId))
+
+  (relation :insatsu-print-orchestration/hasDispatchRecord
+    (:from :insatsu-print-orchestration/PrintJob)
+    (:to :insatsu-print-orchestration/DispatchRecord)
+    (:foreign-key :insatsu-print-orchestration/entityId))
+
+  (relation :insatsu-print-orchestration/governedByContract
+    (:from :insatsu-print-orchestration/PrintJob)
+    (:to :insatsu-print-orchestration/VerificationContract)
+    (:foreign-key :insatsu-print-orchestration/entityId))
+
+  (relation :insatsu-print-orchestration/routedThroughNode
+    (:from :insatsu-print-orchestration/RegionalPrintShop)
+    (:to :insatsu-print-orchestration/NetworkNode)
+    (:foreign-key :insatsu-print-orchestration/entityId))
+
+  (action :insatsu-print-orchestration/submit-print-job
+    (:target :insatsu-print-orchestration/PrintJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new print job from a document reference and destination address, setting initial status to pending."))
+
+  (action :insatsu-print-orchestration/assign-regional-shop
+    (:target :insatsu-print-orchestration/PrintJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a regional print shop to a pending print job based on destination address proximity and shop capacity."))
+
+  (action :insatsu-print-orchestration/dispatch-via-carrier
+    (:target :insatsu-print-orchestration/DispatchRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a dispatch record linking a completed print job to a postal carrier and assigns a tracking number."))
+
+  (action :insatsu-print-orchestration/confirm-delivery
+    (:target :insatsu-print-orchestration/DispatchRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a dispatch record as delivered and updates the parent print job status accordingly."))
+
+  (action :insatsu-print-orchestration/activate-verification-contract
+    (:target :insatsu-print-orchestration/VerificationContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a new version of the verification contract, deactivating the previous active version."))
+
+  (action :insatsu-print-orchestration/register-network-node
+    (:target :insatsu-print-orchestration/NetworkNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new node in the orchestration network with its DID identifier and initial reachability status."))
+
+)
