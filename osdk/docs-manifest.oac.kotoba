@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-insatsu
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.insatsuprintorchestration.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-insatsu")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 1033)
+    (:md/sha256 "efdedac9e934fc9c9bbd2eff4c190e1f8c052d757d97c39b17b11e6cd4702b31"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7189)
+    (:md/sha256 "b96a4bee522524e62a9adc59a86ac13237969fc2494ef3178bf0ccd58e54caf0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-verification-contract.md")
+    (:md/role :adr)
+    (:md/bytes 4226)
+    (:md/sha256 "a4e824f07d324d06eb1b2be778636b6756b2fd4c6bdd05fbe149f03344c30190"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 8581)
+    (:md/sha256 "85b2870fb30fe533dc73fcdfcef7e71e06f7e6ba39c9eb3b7d9dda65f1cbbac7"))
+
+)

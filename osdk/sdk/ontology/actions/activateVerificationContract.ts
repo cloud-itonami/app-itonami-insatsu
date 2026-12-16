@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateVerificationContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contractVersion: {
-      displayName: 'ContractVersion';
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractDigest: {
+      displayName: 'ContractDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,17 +59,23 @@ export namespace activateVerificationContract {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    requiredChecks: {
-      displayName: 'RequiredChecks';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,10 +92,14 @@ export namespace activateVerificationContract {
   };
 
   /**
-   * Activates a new version of the verification contract, deactivating the previous active version.
+   * Activates a verification contract, binding its digest to enforce VALIDATE_AND_EXECUTE admission for associated print jobs.
    */
   export interface Params {
-    readonly contractVersion: ActionParam.PrimitiveType<'string'>;
+    readonly activatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -89,9 +111,11 @@ export namespace activateVerificationContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly requiredChecks: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace activateVerificationContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a new version of the verification contract, deactivating the previous active version.
+     * Activates a verification contract, binding its digest to enforce VALIDATE_AND_EXECUTE admission for associated print jobs.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateVerificationContract.Params,
@@ -116,27 +140,30 @@ export namespace activateVerificationContract {
 }
 
 /**
- * Activates a new version of the verification contract, deactivating the previous active version.
+ * Activates a verification contract, binding its digest to enforce VALIDATE_AND_EXECUTE admission for associated print jobs.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contractVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} activatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contractDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"integer">} requiredChecks
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateVerificationContract extends ActionDefinition<activateVerificationContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateVerificationContract';
-    description: 'Activates a new version of the verification contract, deactivating the previous active version.';
+    description: 'Activates a verification contract, binding its digest to enforce VALIDATE_AND_EXECUTE admission for associated print jobs.';
     displayName: 'Activate Verification Contract';
     modifiedEntities: {
       VerificationContract: {

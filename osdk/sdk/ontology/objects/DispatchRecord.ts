@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PrintJob } from './PrintJob.js';
+import type { PostalCarrier } from './PostalCarrier.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,51 @@ import type {
 
 export namespace DispatchRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confirmedDelivered'
     | 'createdAt'
+    | 'deliveryWeightGrams'
     | 'dispatchedAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedDelivery'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'trackingNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentPrintJob: $SingleLinkAccessor<PrintJob>;
+    readonly carrier: PostalCarrier.ObjectSet;
+    readonly sourcePrintJob: $SingleLinkAccessor<PrintJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfirmedDelivered'
+     */
+    readonly confirmedDelivered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeliveryWeightGrams'
+     */
+    readonly deliveryWeightGrams: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +84,6 @@ export namespace DispatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDelivery'
-     */
-    readonly estimatedDelivery: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,9 +96,15 @@ export namespace DispatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
     strictProps: DispatchRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DispatchRecord';
-    description: 'A record linking a completed print job to a postal carrier for physical handoff.';
+    description: 'A record linking a print job to a carrier dispatch event, tracking the physical handoff from shop to mail stream.';
     displayName: 'Dispatch Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentPrintJob: $ObjectMetadata.Link<PrintJob, false>;
+      carrier: $ObjectMetadata.Link<PostalCarrier, true>;
+      sourcePrintJob: $ObjectMetadata.Link<PrintJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +178,27 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfirmedDelivered'
+       */
+      confirmedDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeliveryWeightGrams'
+       */
+      deliveryWeightGrams: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +220,6 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDelivery'
-       */
-      estimatedDelivery: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,9 +232,15 @@ export interface DispatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

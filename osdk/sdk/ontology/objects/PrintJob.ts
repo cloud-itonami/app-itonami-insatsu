@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RegionalPrintShop } from './RegionalPrintShop.js';
-import type { PostalCarrier } from './PostalCarrier.js';
 import type { DispatchRecord } from './DispatchRecord.js';
 import type { VerificationContract } from './VerificationContract.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,34 +21,36 @@ import type {
 
 export namespace PrintJob {
   export type PropertyKeys =
-    | 'copies'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationAddress'
-    | 'documentRef'
+    | 'destinationPostalCode'
+    | 'documentDigest'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'paperSize'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'pageCount'
+    | 'repositoryAnchorId'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedJobs: RegionalPrintShop.ObjectSet;
-    readonly dispatchedJobs: PostalCarrier.ObjectSet;
+    readonly assignedShop: RegionalPrintShop.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly dispatchRecords: DispatchRecord.ObjectSet;
-    readonly governedJobs: VerificationContract.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly verificationContract: VerificationContract.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Copies'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly copies: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +60,15 @@ export namespace PrintJob {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationAddress'
+     *   display name: 'DestinationPostalCode'
      */
-    readonly destinationAddress: $PropType['string'] | undefined;
+    readonly destinationPostalCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentRef'
+     *   display name: 'DocumentDigest'
      */
-    readonly documentRef: $PropType['string'] | undefined;
+    readonly documentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +96,21 @@ export namespace PrintJob {
     /**
      *   property status: active
      *
-     *   display name: 'PaperSize'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paperSize: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'PageCount'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly pageCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +159,7 @@ export interface PrintJob extends $ObjectTypeDefinition {
     strictProps: PrintJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PrintJob';
-    description: 'A submitted print request containing a document reference and destination address, tracked through its full lifecycle.';
+    description: 'A submitted cloud print request containing document metadata and a destination address for physical mail delivery.';
     displayName: 'Print Job';
     icon: {
       type: 'blueprint';
@@ -159,16 +168,17 @@ export interface PrintJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedJobs: $ObjectMetadata.Link<RegionalPrintShop, true>;
-      dispatchedJobs: $ObjectMetadata.Link<PostalCarrier, true>;
+      assignedShop: $ObjectMetadata.Link<RegionalPrintShop, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       dispatchRecords: $ObjectMetadata.Link<DispatchRecord, true>;
-      governedJobs: $ObjectMetadata.Link<VerificationContract, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      verificationContract: $ObjectMetadata.Link<VerificationContract, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +187,9 @@ export interface PrintJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Copies'
+       *   display name: 'CanonicalTargetId'
        */
-      copies: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +199,15 @@ export interface PrintJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationAddress'
+       *   display name: 'DestinationPostalCode'
        */
-      destinationAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      destinationPostalCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentRef'
+       *   display name: 'DocumentDigest'
        */
-      documentRef: $PropertyDef<'string', 'nullable', 'single'>;
+      documentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +235,21 @@ export interface PrintJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PaperSize'
+       *   display name: 'OntologyVerificationState'
        */
-      paperSize: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'PageCount'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      pageCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
