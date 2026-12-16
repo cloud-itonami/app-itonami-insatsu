@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace confirmDelivery {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confirmedDelivered: {
+      displayName: 'ConfirmedDelivered';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deliveryWeightGrams: {
+      displayName: 'DeliveryWeightGrams';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     dispatchedAt: {
       displayName: 'DispatchedAt';
@@ -35,12 +53,6 @@ export namespace confirmDelivery {
       nullable: false;
       type: 'string';
     };
-    estimatedDelivery: {
-      displayName: 'EstimatedDelivery';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,11 +65,17 @@ export namespace confirmDelivery {
       nullable: false;
       type: 'string';
     };
-    isDelivered: {
-      displayName: 'IsDelivered';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     trackingNumber: {
       displayName: 'TrackingNumber';
@@ -80,10 +98,16 @@ export namespace confirmDelivery {
   };
 
   /**
-   * Marks a dispatch record as delivered and updates the parent print job status accordingly.
+   * Marks a dispatch record as confirmed delivered by the carrier.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confirmedDelivered: ActionParam.PrimitiveType<'boolean'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deliveryWeightGrams?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,13 +115,13 @@ export namespace confirmDelivery {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedDelivery: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trackingNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace confirmDelivery {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a dispatch record as delivered and updates the parent print job status accordingly.
+     * Marks a dispatch record as confirmed delivered by the carrier.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmDelivery.Params,
@@ -124,20 +148,23 @@ export namespace confirmDelivery {
 }
 
 /**
- * Marks a dispatch record as delivered and updates the parent print job status accordingly.
+ * Marks a dispatch record as confirmed delivered by the carrier.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} confirmedDelivered
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [deliveryWeightGrams]
  * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} estimatedDelivery
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} trackingNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace confirmDelivery {
 export interface confirmDelivery extends ActionDefinition<confirmDelivery.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmDelivery';
-    description: 'Marks a dispatch record as delivered and updates the parent print job status accordingly.';
+    description: 'Marks a dispatch record as confirmed delivered by the carrier.';
     displayName: 'Confirm Delivery';
     modifiedEntities: {
       DispatchRecord: {

@@ -17,35 +17,38 @@ import type {
 
 export namespace NetworkNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didIdentifier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReachable'
-    | 'lastHeartbeat'
+    | 'isOnline'
     | 'nodeType'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'routingWeight'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly routingShops: $SingleLinkAccessor<RegionalPrintShop>;
+    readonly representedShop: RegionalPrintShop.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DidIdentifier'
+     *   display name: 'CreatedAt'
      */
-    readonly didIdentifier: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +76,39 @@ export namespace NetworkNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsReachable'
+     *   display name: 'IsOnline'
      */
-    readonly isReachable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastHeartbeat'
-     */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly isOnline: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'NodeType'
      */
     readonly nodeType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutingWeight'
+     */
+    readonly routingWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface NetworkNode extends $ObjectTypeDefinition {
     strictProps: NetworkNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NetworkNode';
-    description: 'A node in the print orchestration network representing a routing or processing step in the job pipeline.';
+    description: 'A node in the insatsu orchestration network representing a registered participant (shop, carrier, or gateway) with routing metadata.';
     displayName: 'Network Node';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface NetworkNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      routingShops: $ObjectMetadata.Link<RegionalPrintShop, false>;
+      representedShop: $ObjectMetadata.Link<RegionalPrintShop, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,15 @@ export interface NetworkNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DidIdentifier'
+       *   display name: 'CreatedAt'
        */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +211,39 @@ export interface NetworkNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReachable'
+       *   display name: 'IsOnline'
        */
-      isReachable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastHeartbeat'
-       */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'NodeType'
        */
       nodeType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutingWeight'
+       */
+      routingWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

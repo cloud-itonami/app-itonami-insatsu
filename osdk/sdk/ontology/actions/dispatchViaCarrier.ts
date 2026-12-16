@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchViaCarrier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confirmedDelivered: {
+      displayName: 'ConfirmedDelivered';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deliveryWeightGrams: {
+      displayName: 'DeliveryWeightGrams';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     dispatchedAt: {
       displayName: 'DispatchedAt';
@@ -35,12 +53,6 @@ export namespace dispatchViaCarrier {
       nullable: false;
       type: 'string';
     };
-    estimatedDelivery: {
-      displayName: 'EstimatedDelivery';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,11 +65,17 @@ export namespace dispatchViaCarrier {
       nullable: false;
       type: 'string';
     };
-    isDelivered: {
-      displayName: 'IsDelivered';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     trackingNumber: {
       displayName: 'TrackingNumber';
@@ -80,10 +98,16 @@ export namespace dispatchViaCarrier {
   };
 
   /**
-   * Creates a dispatch record linking a completed print job to a postal carrier and assigns a tracking number.
+   * Creates a dispatch record linking a print job to a postal carrier with tracking number and weight.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confirmedDelivered: ActionParam.PrimitiveType<'boolean'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deliveryWeightGrams?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,13 +115,13 @@ export namespace dispatchViaCarrier {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly estimatedDelivery: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trackingNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace dispatchViaCarrier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a dispatch record linking a completed print job to a postal carrier and assigns a tracking number.
+     * Creates a dispatch record linking a print job to a postal carrier with tracking number and weight.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchViaCarrier.Params,
@@ -124,20 +148,23 @@ export namespace dispatchViaCarrier {
 }
 
 /**
- * Creates a dispatch record linking a completed print job to a postal carrier and assigns a tracking number.
+ * Creates a dispatch record linking a print job to a postal carrier with tracking number and weight.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} confirmedDelivered
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [deliveryWeightGrams]
  * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} estimatedDelivery
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} trackingNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,8 +172,8 @@ export namespace dispatchViaCarrier {
 export interface dispatchViaCarrier extends ActionDefinition<dispatchViaCarrier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchViaCarrier';
-    description: 'Creates a dispatch record linking a completed print job to a postal carrier and assigns a tracking number.';
-    displayName: 'Dispatch via Carrier';
+    description: 'Creates a dispatch record linking a print job to a postal carrier with tracking number and weight.';
+    displayName: 'Dispatch Via Carrier';
     modifiedEntities: {
       DispatchRecord: {
         created: true;

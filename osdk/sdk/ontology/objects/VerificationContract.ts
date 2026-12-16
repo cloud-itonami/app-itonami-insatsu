@@ -17,28 +17,43 @@ import type {
 
 export namespace VerificationContract {
   export type PropertyKeys =
-    | 'contractVersion'
+    | 'activatedAt'
+    | 'canonicalTargetId'
+    | 'contractDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'requiredChecks'
+    | 'isEnforced'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingContracts: $SingleLinkAccessor<PrintJob>;
+    readonly coveredPrintJobs: $SingleLinkAccessor<PrintJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContractVersion'
+     *   display name: 'ActivatedAt'
      */
-    readonly contractVersion: $PropType['string'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractDigest'
+     */
+    readonly contractDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +87,21 @@ export namespace VerificationContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsEnforced'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredChecks'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiredChecks: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface VerificationContract extends $ObjectTypeDefinition {
     strictProps: VerificationContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VerificationContract';
-    description: 'A contract defining the verification rules and checks that must pass before a print job proceeds to dispatch.';
+    description: 'A governance artifact binding a print job to a verification contract that enforces admission and execution rules.';
     displayName: 'Verification Contract';
     icon: {
       type: 'blueprint';
@@ -132,13 +153,13 @@ export interface VerificationContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingContracts: $ObjectMetadata.Link<PrintJob, false>;
+      coveredPrintJobs: $ObjectMetadata.Link<PrintJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,9 +168,21 @@ export interface VerificationContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContractVersion'
+       *   display name: 'ActivatedAt'
        */
-      contractVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractDigest'
+       */
+      contractDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +216,21 @@ export interface VerificationContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsEnforced'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredChecks'
+       *   display name: 'OntologyVerificationState'
        */
-      requiredChecks: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,6 +18,7 @@ import type {
 
 export namespace RegionalPrintShop {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capacityPerDay'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,18 +26,26 @@ export namespace RegionalPrintShop {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'regionCode'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'shopName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedPrintJobs: $SingleLinkAccessor<PrintJob>;
-    readonly routedNodes: NetworkNode.ObjectSet;
+    readonly assignedJobs: $SingleLinkAccessor<PrintJob>;
+    readonly networkNodes: $SingleLinkAccessor<NetworkNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +91,12 @@ export namespace RegionalPrintShop {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
@@ -91,6 +106,12 @@ export namespace RegionalPrintShop {
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface RegionalPrintShop extends $ObjectTypeDefinition {
     strictProps: RegionalPrintShop.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegionalPrintShop';
-    description: 'A physical print facility registered in the network, capable of fulfilling print jobs within its service area.';
+    description: 'A geographically assigned print facility capable of producing and dispatching physical mail near the recipient.';
     displayName: 'Regional Print Shop';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface RegionalPrintShop extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedPrintJobs: $ObjectMetadata.Link<PrintJob, false>;
-      routedNodes: $ObjectMetadata.Link<NetworkNode, true>;
+      assignedJobs: $ObjectMetadata.Link<PrintJob, false>;
+      networkNodes: $ObjectMetadata.Link<NetworkNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,6 +233,12 @@ export interface RegionalPrintShop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,6 +248,12 @@ export interface RegionalPrintShop extends $ObjectTypeDefinition {
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

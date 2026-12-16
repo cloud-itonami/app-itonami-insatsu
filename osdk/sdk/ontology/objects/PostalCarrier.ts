@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrintJob } from './PrintJob.js';
+import type { DispatchRecord } from './DispatchRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +18,7 @@ import type {
 export namespace PostalCarrier {
   export type PropertyKeys =
     | 'avgDeliveryHours'
+    | 'canonicalTargetId'
     | 'carrierName'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,12 +26,14 @@ export namespace PostalCarrier {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'serviceArea'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'serviceAreaCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchedPrintJobs: $SingleLinkAccessor<PrintJob>;
+    readonly dispatchRecords: $SingleLinkAccessor<DispatchRecord>;
   }
 
   export interface Props {
@@ -40,6 +43,12 @@ export namespace PostalCarrier {
      *   display name: 'AvgDeliveryHours'
      */
     readonly avgDeliveryHours: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace PostalCarrier {
     /**
      *   property status: active
      *
-     *   display name: 'ServiceArea'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly serviceArea: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceAreaCode'
+     */
+    readonly serviceAreaCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface PostalCarrier extends $ObjectTypeDefinition {
     strictProps: PostalCarrier.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PostalCarrier';
-    description: 'A postal service entity responsible for last-mile physical delivery of printed materials.';
+    description: 'A registered postal carrier entity responsible for physical mail handoff from a print shop to the recipient.';
     displayName: 'Postal Carrier';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface PostalCarrier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchedPrintJobs: $ObjectMetadata.Link<PrintJob, false>;
+      dispatchRecords: $ObjectMetadata.Link<DispatchRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,6 +178,12 @@ export interface PostalCarrier extends $ObjectTypeDefinition {
        *   display name: 'AvgDeliveryHours'
        */
       avgDeliveryHours: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface PostalCarrier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ServiceArea'
+       *   display name: 'OntologyVerificationState'
        */
-      serviceArea: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceAreaCode'
+       */
+      serviceAreaCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

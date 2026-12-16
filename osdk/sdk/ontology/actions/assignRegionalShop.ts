@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignRegionalShop {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    copies: {
-      displayName: 'Copies';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,14 +23,14 @@ export namespace assignRegionalShop {
       nullable: false;
       type: 'timestamp';
     };
-    destinationAddress: {
-      displayName: 'DestinationAddress';
+    destinationPostalCode: {
+      displayName: 'DestinationPostalCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    documentRef: {
-      displayName: 'DocumentRef';
+    documentDigest: {
+      displayName: 'DocumentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,14 +59,20 @@ export namespace assignRegionalShop {
       nullable: false;
       type: 'string';
     };
-    paperSize: {
-      displayName: 'PaperSize';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    pageCount: {
+      displayName: 'PageCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -74,7 +80,7 @@ export namespace assignRegionalShop {
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     updatedAt: {
@@ -92,16 +98,16 @@ export namespace assignRegionalShop {
   };
 
   /**
-   * Assigns a regional print shop to a pending print job based on destination address proximity and shop capacity.
+   * Links a print job to a regional print shop based on destination postal code and shop capacity.
    */
   export interface Params {
-    readonly copies: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly destinationAddress: ActionParam.PrimitiveType<'string'>;
+    readonly destinationPostalCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly documentRef: ActionParam.PrimitiveType<'string'>;
+    readonly documentDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +117,13 @@ export namespace assignRegionalShop {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly paperSize?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly pageCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace assignRegionalShop {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a regional print shop to a pending print job based on destination address proximity and shop capacity.
+     * Links a print job to a regional print shop based on destination postal code and shop capacity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignRegionalShop.Params,
@@ -140,30 +148,31 @@ export namespace assignRegionalShop {
 }
 
 /**
- * Assigns a regional print shop to a pending print job based on destination address proximity and shop capacity.
+ * Links a print job to a regional print shop based on destination postal code and shop capacity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} copies
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} destinationAddress
- * @param {ActionParam.PrimitiveType<"string">} documentRef
+ * @param {ActionParam.PrimitiveType<"string">} destinationPostalCode
+ * @param {ActionParam.PrimitiveType<"string">} documentDigest
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [paperSize]
- * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [pageCount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignRegionalShop extends ActionDefinition<assignRegionalShop.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignRegionalShop';
-    description: 'Assigns a regional print shop to a pending print job based on destination address proximity and shop capacity.';
+    description: 'Links a print job to a regional print shop based on destination postal code and shop capacity.';
     displayName: 'Assign Regional Shop';
     modifiedEntities: {
       PrintJob: {

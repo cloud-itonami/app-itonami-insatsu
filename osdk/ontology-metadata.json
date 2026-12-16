@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-verification-contract": {
       "apiName": "activate-verification-contract",
-      "description": "Activates a new version of the verification contract, deactivating the previous active version.",
+      "description": "Activates a verification contract, binding its digest to enforce VALIDATE_AND_EXECUTE admission for associated print jobs.",
       "displayName": "Activate Verification Contract",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
-        "contractVersion": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContractVersion",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractDigest",
           "required": true,
           "typeClasses": []
         },
@@ -109,22 +127,31 @@
             }
           }
         },
-        "isActive": {
+        "isEnforced": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEnforced",
           "required": true,
           "typeClasses": []
         },
-        "requiredChecks": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequiredChecks",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -151,7 +178,7 @@
     },
     "assign-regional-shop": {
       "apiName": "assign-regional-shop",
-      "description": "Assigns a regional print shop to a pending print job based on destination address proximity and shop capacity.",
+      "description": "Links a print job to a regional print shop based on destination postal code and shop capacity.",
       "displayName": "Assign Regional Shop",
       "operations": [
         {
@@ -160,13 +187,13 @@
         }
       ],
       "parameters": {
-        "copies": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Copies",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -178,21 +205,21 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationAddress": {
+        "destinationPostalCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DestinationAddress",
+          "displayName": "DestinationPostalCode",
           "required": true,
           "typeClasses": []
         },
-        "documentRef": {
+        "documentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DocumentRef",
+          "displayName": "DocumentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -276,21 +303,30 @@
             }
           }
         },
-        "paperSize": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaperSize",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "pageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PageCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -300,7 +336,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,7 +363,7 @@
     },
     "confirm-delivery": {
       "apiName": "confirm-delivery",
-      "description": "Marks a dispatch record as delivered and updates the parent print job status accordingly.",
+      "description": "Marks a dispatch record as confirmed delivered by the carrier.",
       "displayName": "Confirm Delivery",
       "operations": [
         {
@@ -336,6 +372,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confirmedDelivered": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConfirmedDelivered",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -343,6 +397,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deliveryWeightGrams": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DeliveryWeightGrams",
+          "required": false,
           "typeClasses": []
         },
         "dispatchedAt": {
@@ -372,15 +435,6 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedDelivery": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EstimatedDelivery",
-          "required": true,
-          "typeClasses": []
-        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -443,12 +497,21 @@
             }
           }
         },
-        "isDelivered": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDelivered",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -485,8 +548,8 @@
     },
     "dispatch-via-carrier": {
       "apiName": "dispatch-via-carrier",
-      "description": "Creates a dispatch record linking a completed print job to a postal carrier and assigns a tracking number.",
-      "displayName": "Dispatch via Carrier",
+      "description": "Creates a dispatch record linking a print job to a postal carrier with tracking number and weight.",
+      "displayName": "Dispatch Via Carrier",
       "operations": [
         {
           "objectTypeApiName": "DispatchRecord",
@@ -494,6 +557,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confirmedDelivered": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ConfirmedDelivered",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -501,6 +582,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deliveryWeightGrams": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DeliveryWeightGrams",
+          "required": false,
           "typeClasses": []
         },
         "dispatchedAt": {
@@ -527,15 +617,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "estimatedDelivery": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EstimatedDelivery",
           "required": true,
           "typeClasses": []
         },
@@ -601,12 +682,21 @@
             }
           }
         },
-        "isDelivered": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDelivered",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -643,7 +733,7 @@
     },
     "register-network-node": {
       "apiName": "register-network-node",
-      "description": "Registers a new node in the orchestration network with its DID identifier and initial reachability status.",
+      "description": "Registers a new node in the orchestration network with routing weight and online status.",
       "displayName": "Register Network Node",
       "operations": [
         {
@@ -652,21 +742,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
           "required": true,
           "typeClasses": []
         },
@@ -750,22 +840,13 @@
             }
           }
         },
-        "isReachable": {
+        "isOnline": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReachable",
+          "displayName": "IsOnline",
           "required": false,
-          "typeClasses": []
-        },
-        "lastHeartbeat": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHeartbeat",
-          "required": true,
           "typeClasses": []
         },
         "nodeType": {
@@ -774,6 +855,42 @@
           },
           "description": "",
           "displayName": "NodeType",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routingWeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RoutingWeight",
           "required": true,
           "typeClasses": []
         },
@@ -801,7 +918,7 @@
     },
     "submit-print-job": {
       "apiName": "submit-print-job",
-      "description": "Creates a new print job from a document reference and destination address, setting initial status to pending.",
+      "description": "Creates a new print job with document digest and destination postal code, setting execution mode and egress posture.",
       "displayName": "Submit Print Job",
       "operations": [
         {
@@ -810,13 +927,13 @@
         }
       ],
       "parameters": {
-        "copies": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Copies",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -828,21 +945,21 @@
           "required": true,
           "typeClasses": []
         },
-        "destinationAddress": {
+        "destinationPostalCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DestinationAddress",
+          "displayName": "DestinationPostalCode",
           "required": true,
           "typeClasses": []
         },
-        "documentRef": {
+        "documentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DocumentRef",
+          "displayName": "DocumentDigest",
           "required": true,
           "typeClasses": []
         },
@@ -926,21 +1043,30 @@
             }
           }
         },
-        "paperSize": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaperSize",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "pageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PageCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -950,7 +1076,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -978,117 +1104,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-insatsu under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DispatchRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1097,12 +1215,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentPrintJob",
+          "apiName": "sourcePrintJob",
           "cardinality": "ONE",
-          "displayName": "parentPrintJob",
+          "displayName": "sourcePrintJob",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PrintJob.has-dispatch-record.DispatchRecord",
+          "linkTypeRid": "ri.PrintJob.print-job-has-dispatch.DispatchRecord",
           "objectTypeApiName": "PrintJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "carrier",
+          "cardinality": "MANY",
+          "displayName": "carrier",
+          "linkTypeRid": "ri.DispatchRecord.dispatch-record-carried-by.PostalCarrier",
+          "objectTypeApiName": "PostalCarrier",
           "status": "ACTIVE"
         }
       ],
@@ -1110,7 +1236,7 @@
         "aliases": [],
         "apiName": "DispatchRecord",
         "datasources": [],
-        "description": "A record linking a completed print job to a postal carrier for physical handoff.",
+        "description": "A record linking a print job to a carrier dispatch event, tracking the physical handoff from shop to mail stream.",
         "displayName": "Dispatch Record",
         "icon": {
           "color": "#2D72D2",
@@ -1120,12 +1246,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DispatchRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confirmedDelivered": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ConfirmedDelivered",
+            "rid": "ri.DispatchRecord.confirmedDelivered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DispatchRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deliveryWeightGrams": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DeliveryWeightGrams",
+            "rid": "ri.DispatchRecord.deliveryWeightGrams",
             "status": {
               "type": "active"
             },
@@ -1168,18 +1330,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedDelivery": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EstimatedDelivery",
-            "rid": "ri.DispatchRecord.estimatedDelivery",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1204,12 +1354,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDelivered": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDelivered",
-            "rid": "ri.DispatchRecord.isDelivered",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DispatchRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DispatchRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1262,7 +1424,7 @@
     "NetworkNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1271,11 +1433,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "routingShops",
-          "cardinality": "ONE",
-          "displayName": "routingShops",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegionalPrintShop.routed-through-node.NetworkNode",
+          "apiName": "representedShop",
+          "cardinality": "MANY",
+          "displayName": "representedShop",
+          "linkTypeRid": "ri.NetworkNode.network-node-represents-entity.RegionalPrintShop",
           "objectTypeApiName": "RegionalPrintShop",
           "status": "ACTIVE"
         }
@@ -1284,7 +1445,7 @@
         "aliases": [],
         "apiName": "NetworkNode",
         "datasources": [],
-        "description": "A node in the print orchestration network representing a routing or processing step in the job pipeline.",
+        "description": "A node in the insatsu orchestration network representing a registered participant (shop, carrier, or gateway) with routing metadata.",
         "displayName": "Network Node",
         "icon": {
           "color": "#2D72D2",
@@ -1294,24 +1455,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.NetworkNode.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NetworkNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "didIdentifier": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DidIdentifier",
-            "rid": "ri.NetworkNode.didIdentifier",
+            "displayName": "CreatedAt",
+            "rid": "ri.NetworkNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1366,24 +1527,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReachable": {
+          "isOnline": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReachable",
-            "rid": "ri.NetworkNode.isReachable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHeartbeat": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.NetworkNode.lastHeartbeat",
+            "displayName": "IsOnline",
+            "rid": "ri.NetworkNode.isOnline",
             "status": {
               "type": "active"
             },
@@ -1396,6 +1545,54 @@
             },
             "displayName": "NodeType",
             "rid": "ri.NetworkNode.nodeType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NetworkNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.NetworkNode.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NetworkNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routingWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RoutingWeight",
+            "rid": "ri.NetworkNode.routingWeight",
             "status": {
               "type": "active"
             },
@@ -1436,7 +1633,7 @@
     "PostalCarrier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1445,12 +1642,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "dispatchedPrintJobs",
+          "apiName": "dispatchRecords",
           "cardinality": "ONE",
-          "displayName": "dispatchedPrintJobs",
+          "displayName": "dispatchRecords",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PrintJob.dispatched-via-carrier.PostalCarrier",
-          "objectTypeApiName": "PrintJob",
+          "linkTypeRid": "ri.DispatchRecord.dispatch-record-carried-by.PostalCarrier",
+          "objectTypeApiName": "DispatchRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1458,7 +1655,7 @@
         "aliases": [],
         "apiName": "PostalCarrier",
         "datasources": [],
-        "description": "A postal service entity responsible for last-mile physical delivery of printed materials.",
+        "description": "A registered postal carrier entity responsible for physical mail handoff from a print shop to the recipient.",
         "displayName": "Postal Carrier",
         "icon": {
           "color": "#2D72D2",
@@ -1474,6 +1671,18 @@
             },
             "displayName": "AvgDeliveryHours",
             "rid": "ri.PostalCarrier.avgDeliveryHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PostalCarrier.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1564,12 +1773,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serviceArea": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceArea",
-            "rid": "ri.PostalCarrier.serviceArea",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PostalCarrier.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PostalCarrier.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceAreaCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceAreaCode",
+            "rid": "ri.PostalCarrier.serviceAreaCode",
             "status": {
               "type": "active"
             },
@@ -1610,7 +1843,7 @@
     "PrintJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1619,35 +1852,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedJobs",
+          "apiName": "assignedShop",
           "cardinality": "MANY",
-          "displayName": "assignedJobs",
-          "linkTypeRid": "ri.PrintJob.assigned-to-shop.RegionalPrintShop",
+          "displayName": "assignedShop",
+          "linkTypeRid": "ri.PrintJob.print-job-assigned-to-shop.RegionalPrintShop",
           "objectTypeApiName": "RegionalPrintShop",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "dispatchedJobs",
-          "cardinality": "MANY",
-          "displayName": "dispatchedJobs",
-          "linkTypeRid": "ri.PrintJob.dispatched-via-carrier.PostalCarrier",
-          "objectTypeApiName": "PostalCarrier",
           "status": "ACTIVE"
         },
         {
           "apiName": "dispatchRecords",
           "cardinality": "MANY",
           "displayName": "dispatchRecords",
-          "linkTypeRid": "ri.PrintJob.has-dispatch-record.DispatchRecord",
+          "linkTypeRid": "ri.PrintJob.print-job-has-dispatch.DispatchRecord",
           "objectTypeApiName": "DispatchRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governedJobs",
+          "apiName": "verificationContract",
           "cardinality": "MANY",
-          "displayName": "governedJobs",
-          "linkTypeRid": "ri.PrintJob.governed-by-contract.VerificationContract",
+          "displayName": "verificationContract",
+          "linkTypeRid": "ri.PrintJob.print-job-covered-by-contract.VerificationContract",
           "objectTypeApiName": "VerificationContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.insatsu-print-orchestration-to-repository-anchor.PrintJob",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.insatsu-print-orchestration-to-canonical-parent.PrintJob",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1655,7 +1898,7 @@
         "aliases": [],
         "apiName": "PrintJob",
         "datasources": [],
-        "description": "A submitted print request containing a document reference and destination address, tracked through its full lifecycle.",
+        "description": "A submitted cloud print request containing document metadata and a destination address for physical mail delivery.",
         "displayName": "Print Job",
         "icon": {
           "color": "#2D72D2",
@@ -1665,12 +1908,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "copies": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Copies",
-            "rid": "ri.PrintJob.copies",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PrintJob.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1689,24 +1932,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationAddress": {
+          "destinationPostalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DestinationAddress",
-            "rid": "ri.PrintJob.destinationAddress",
+            "displayName": "DestinationPostalCode",
+            "rid": "ri.PrintJob.destinationPostalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentRef": {
+          "documentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DocumentRef",
-            "rid": "ri.PrintJob.documentRef",
+            "displayName": "DocumentDigest",
+            "rid": "ri.PrintJob.documentDigest",
             "status": {
               "type": "active"
             },
@@ -1761,24 +2004,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paperSize": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PaperSize",
-            "rid": "ri.PrintJob.paperSize",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PrintJob.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "pageCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PageCount",
+            "rid": "ri.PrintJob.pageCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.PrintJob.status",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PrintJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1831,7 +2086,7 @@
     "RegionalPrintShop": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1840,19 +2095,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedPrintJobs",
+          "apiName": "assignedJobs",
           "cardinality": "ONE",
-          "displayName": "assignedPrintJobs",
+          "displayName": "assignedJobs",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PrintJob.assigned-to-shop.RegionalPrintShop",
+          "linkTypeRid": "ri.PrintJob.print-job-assigned-to-shop.RegionalPrintShop",
           "objectTypeApiName": "PrintJob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "routedNodes",
-          "cardinality": "MANY",
-          "displayName": "routedNodes",
-          "linkTypeRid": "ri.RegionalPrintShop.routed-through-node.NetworkNode",
+          "apiName": "networkNodes",
+          "cardinality": "ONE",
+          "displayName": "networkNodes",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NetworkNode.network-node-represents-entity.RegionalPrintShop",
           "objectTypeApiName": "NetworkNode",
           "status": "ACTIVE"
         }
@@ -1861,7 +2117,7 @@
         "aliases": [],
         "apiName": "RegionalPrintShop",
         "datasources": [],
-        "description": "A physical print facility registered in the network, capable of fulfilling print jobs within its service area.",
+        "description": "A geographically assigned print facility capable of producing and dispatching physical mail near the recipient.",
         "displayName": "Regional Print Shop",
         "icon": {
           "color": "#2D72D2",
@@ -1871,6 +2127,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegionalPrintShop.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capacityPerDay": {
             "dataType": {
               "type": "integer"
@@ -1955,6 +2223,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegionalPrintShop.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "regionCode": {
             "dataType": {
               "type": "string"
@@ -1973,6 +2253,18 @@
             },
             "displayName": "RegisteredAt",
             "rid": "ri.RegionalPrintShop.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegionalPrintShop.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2025,7 +2317,7 @@
     "VerificationContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2034,11 +2326,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingContracts",
+          "apiName": "coveredPrintJobs",
           "cardinality": "ONE",
-          "displayName": "governingContracts",
+          "displayName": "coveredPrintJobs",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PrintJob.governed-by-contract.VerificationContract",
+          "linkTypeRid": "ri.PrintJob.print-job-covered-by-contract.VerificationContract",
           "objectTypeApiName": "PrintJob",
           "status": "ACTIVE"
         }
@@ -2047,7 +2339,7 @@
         "aliases": [],
         "apiName": "VerificationContract",
         "datasources": [],
-        "description": "A contract defining the verification rules and checks that must pass before a print job proceeds to dispatch.",
+        "description": "A governance artifact binding a print job to a verification contract that enforces admission and execution rules.",
         "displayName": "Verification Contract",
         "icon": {
           "color": "#2D72D2",
@@ -2057,12 +2349,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contractVersion": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.VerificationContract.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContractVersion",
-            "rid": "ri.VerificationContract.contractVersion",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VerificationContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractDigest",
+            "rid": "ri.VerificationContract.contractDigest",
             "status": {
               "type": "active"
             },
@@ -2129,24 +2445,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.VerificationContract.isActive",
+            "displayName": "IsEnforced",
+            "rid": "ri.VerificationContract.isEnforced",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredChecks": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequiredChecks",
-            "rid": "ri.VerificationContract.requiredChecks",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VerificationContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VerificationContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2183,54 +2511,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "insatsuPrintOrchestrationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "insatsuPrintOrchestrationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.insatsu-print-orchestration-to-repository-anchor.PrintJob",
+          "objectTypeApiName": "PrintJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "insatsuPrintOrchestrationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "insatsuPrintOrchestrationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.insatsu-print-orchestration-to-canonical-parent.PrintJob",
+          "objectTypeApiName": "PrintJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiInsatsu",
-    "description": "Ontology for cloud print job lifecycle from document intake through regional shop selection, physical printing, and postal carrier handoff.",
+    "description": "Ontology for cloud print job lifecycle from document submission through regional shop assignment, carrier dispatch, and verification contract enforcement.",
     "displayName": "Insatsu Print & Postal Orchestration",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-insatsu-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
