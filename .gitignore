@@ -3,4 +3,4 @@
 # git status so the extraction stays legible.
 node_modules/
 package-lock.json
-pnpm-lock.yaml
+!osdk/pnpm-lock.yaml
